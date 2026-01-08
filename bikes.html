@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BIKERS Bikes</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(180deg,#05070c,#0b0f1a,#05070c);
+color:white
+}
+
+header{background:#000;color:white;padding:20px 60px;font-size:28px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:60px}
+.card{
+background:linear-gradient(180deg,#0e1320,#080b14);
+border-radius:22px;
+padding:28px;
+box-shadow:0 30px 60px rgba(0,0,0,0.6);
+text-align:center;
+border:1px solid rgba(255,255,255,0.05);
+transition:all 0.4s ease;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 40px 90px rgba(0,0,0,0.8);
+border-color:rgba(255,196,0,0.3);
+}
+
+
+.card img{
+width:100%;
+height:180px;
+object-fit:contain;
+margin-bottom:18px;
+filter:drop-shadow(0 25px 40px rgba(0,0,0,0.9));
+}
+.btn{
+background:linear-gradient(135deg,#ffd44d,#ffb700);
+border:none;
+padding:12px 26px;
+font-weight:700;
+border-radius:30px;
+cursor:pointer;
+color:#111;
+box-shadow:0 6px 20px rgba(255,196,0,0.4);
+transition:all 0.3s ease;
+}
+
+.btn:hover{
+transform:translateY(-2px) scale(1.03);
+box-shadow:0 12px 30px rgba(255,196,0,0.6);
+}
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+line-height:1;
+font-size:28px;
+font-weight:800;
+}
+
+.brand img{
+height:34px;
+display:block;
+object-fit:contain;
+}
+.card h3{
+margin-top:15px;
+font-size:20px;
+color:#ffffff;
+letter-spacing:0.5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>BIKERS</header>
+
+<div class="grid">
+
+<div class="card">
+<img src="images/classic350.jpg">
+<h3>Classic 350</h3>
+<button class="btn" onclick="openDetails('Classic 350','classic350.jpg')">More Details</button>
+</div>
+
+<div class="card">
+<img src="images/meteor350.jpg">
+<h3>Meteor 350</h3>
+<button class="btn" onclick="openDetails('Meteor 350','meteor350.jpg')">More Details</button>
+</div>
+
+<div class="card">
+<img src="images/interceptor650.jpg">
+<h3>Interceptor 650</h3>
+<button class="btn" onclick="openDetails('Interceptor 650','interceptor650.jpg')">More Details</button>
+</div>
+
+<div class="card">
+<img src="images/gt650.jpg">
+<h3>Continental GT 650</h3>
+<button class="btn" onclick="openDetails('GT 650','gt650.jpg')">More Details</button>
+</div>
+
+<div class="card">
+<img src="images/supermeteor650.jpg">
+<h3>Super Meteor 650</h3>
+<button class="btn" onclick="openDetails('Super Meteor 650','supermeteor650.jpg')">More Details</button>
+</div>
+
+<div class="card">
+<img src="images/himalayan.jpg">
+<h3>Himalayan</h3>
+<button class="btn" onclick="openDetails('Himalayan','himalayan.jpg')">More Details</button>
+</div>
+
+<div class="card">
+<img src="images/bullet350.jpg">
+<h3>Bullet 350</h3>
+<button class="btn" onclick="openDetails('Bullet 350','bullet350.jpg')">More Details</button>
+</div>
+
+<div class="card">
+<img src="images/scram411.jpg">
+<h3>Scram 411</h3>
+<button class="btn" onclick="openDetails('Scram 411','scram411.jpg')">More Details</button>
+</div>
+
+<div class="card">
+<img src="images/shotgun650.jpg">
+<h3>Shotgun 650</h3>
+<button class="btn" onclick="openDetails('Shotgun 650','shotgun650.jpg')">More Details</button>
+</div>
+
+<div class="card">
+<img src="images/classicbhaii.jpg">
+<h3>Classic 650</h3>
+<button class="btn" onclick="openDetails('Classic 650','classic650.jpg')">More Details</button>
+</div>
+
+</div>
+
+<script>
+function openDetails(name,img){
+ localStorage.setItem("bikeName",name)
+ localStorage.setItem("bikeImg",img)
+ window.location="details.html"
+}
+</script>
+
+</body>
+</html>

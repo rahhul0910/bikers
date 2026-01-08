@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BIKERS</title>
+<style>
+body{margin:0;font-family:Arial;background:#000;color:white}
+header{
+position:absolute;width:100%;display:flex;
+justify-content:space-between;align-items:center;
+padding:25px 60px;z-index:5
+}
+.logo{font-size:28px;font-weight:800}
+.btn{background:#ffc400;color:black;padding:14px 28px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
+.btn:hover{transform:scale(1.05)}
+
+.userMenu{
+position:relative;cursor:pointer;color:#ffc400;font-weight:700
+}
+.userDropdown{
+display:none;
+position:absolute;right:0;
+background:#111;border-radius:12px;
+margin-top:10px;padding:10px 0;min-width:150px
+}
+.userDropdown div{
+padding:10px 20px;cursor:pointer
+}
+.userDropdown div:hover{background:#222}
+
+.hero{
+height:100vh;display:flex;align-items:center;padding:0 60px;
+background:linear-gradient(90deg,#000 15%,rgba(0,0,0,0.5) 40%,transparent),
+radial-gradient(circle at right,#222,#000);
+position:relative;overflow:hidden
+}
+.hero img{
+position:absolute;right:5%;bottom:0;height:85%;
+mix-blend-mode:lighten;
+mask-image:linear-gradient(to left,black 60%,transparent 100%);
+-webkit-mask-image:linear-gradient(to left,black 60%,transparent 100%);
+filter:drop-shadow(0 40px 80px rgba(0,0,0,0.9))
+}
+.hero-text{max-width:520px;z-index:2}
+.hero-text h1{font-size:64px;margin:0}
+.hero-text p{color:#ccc;margin:20px 0}
+
+.overlay{
+position:fixed;inset:0;background:rgba(0,0,0,0.9);
+display:none;align-items:center;justify-content:center;z-index:20
+}
+.modal{
+background:linear-gradient(135deg,#0b1220,#05080f);
+padding:35px;border-radius:20px;width:360px;text-align:center
+}
+.modal input{
+width:100%;padding:14px;margin:10px 0;
+background:#000;border:1px solid #333;color:white;border-radius:10px
+}
+.success{font-size:22px;color:#ffc400}
+.accessory-card{
+transition:all 0.4s ease;
+}
+
+.accessory-card:hover{
+transform:translateY(-8px) scale(1.03);
+box-shadow:0 30px 60px rgba(0,0,0,0.8);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo" style="display:flex;align-items:center;gap:12px;line-height:1">
+
+  <img src="images/logo.png"  style="height:34px;display:block">
+  BIKERS
+</div>
+
+<div id="userArea">
+<button class="btn" onclick="openLogin()">Login</button>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-text">
+<h1>Ride Bold.<br>Ride Bikers.</h1>
+<p>Premium motorcycles built for modern riders.</p>
+<button class="btn" onclick="goBikes()">Explore Bikes</button>
+</div>
+<img src="images/classic650.jpg">
+</section>
+<section style="padding:100px 60px;background:linear-gradient(180deg,#05070c,#0b0f1a);color:#ddd">
+  <h2 style="font-size:36px;color:white;margin-bottom:20px">About BIKERS</h2>
+
+  <p style="max-width:900px;line-height:1.8">
+  BIKERS is more than a brand, it is a lifestyle built for those who live to ride.
+  We bring together passion, performance, and design to create an experience that resonates
+  with modern riders and the new generation of biking culture.
+  </p>
+
+  <p style="max-width:900px;line-height:1.8;margin-top:20px">
+  At BIKERS, we celebrate every type of motorcycle from classic cruisers and cafe racers
+  to adventure and street bikes. Our goal is to inspire confidence, individuality, and freedom
+  on every ride.
+  </p>
+
+  <p style="max-width:900px;line-height:1.8;margin-top:20px">
+  Driven by bold ideas and rider first thinking, we focus on quality, style, and innovation.
+  We believe biking is not just about machines but about stories, journeys, and the community
+  that rides together.
+  </p>
+
+  <p style="font-weight:700;color:#ffc400;margin-top:30px">
+  Ride bold. Ride BIKERS.
+  </p>
+</section>
+<section id="accessories" style="padding:100px 60px;background:#000">
+  <h2 style="font-size:36px;color:white;margin-bottom:40px">Accessories</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:30px">
+
+  <div class="accessory-card" onclick="openAccessory('helmet','Premium riding helmet with high impact protection and aerodynamic design.')">
+      <img src="images/helmet.png" style="width:100%;max-height:160px;object-fit:contain">
+      <p style="margin-top:15px">Riding Helmet</p>
+    </div>
+
+   <div class="accessory-card" onclick="openAccessory('jacket','All weather riding jacket with reinforced armor and breathable fabric.')">
+      <img src="images/jacket.png" style="width:100%;max-height:160px;object-fit:contain">
+      <p style="margin-top:15px">Riding Jacket</p>
+    </div>
+
+   <div class="accessory-card" onclick="openAccessory('saddle','Durable saddlebags designed for long rides and heavy storage.')">
+      <img src="images/saddle.png" style="width:100%;max-height:160px;object-fit:contain">
+      <p style="margin-top:15px">Saddlebags</p>
+    </div>
+   <div class="accessory-card" onclick="openAccessory('mount','Universal phone mount with vibration dampening and secure grip.')">
+    <img src="images/phonemount.png" style="width:100%;max-height:160px;object-fit:contain">
+      <p style="margin-top:15px">Phone Mount</p>
+    </div>
+
+  <div style="margin-top:50px;text-align:center">
+  <button onclick="focusAccessories()" style="
+    background:linear-gradient(135deg,#ffd44d,#ffb700);
+    border:none;
+    padding:16px 40px;
+    border-radius:40px;
+    font-weight:800;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 15px 40px rgba(255,196,0,0.5);
+  ">
+    Upgrade Your Ride
+  </button>
+</div>
+
+</section>
+
+
+
+<!-- Login -->
+<div id="login" class="overlay">
+<div class="modal">
+<h2>Sign in</h2>
+<input id="userName" placeholder="Your Name">
+<input id="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button class="btn" onclick="login()">Login</button>
+</div>
+</div>
+
+<!-- Success -->
+<div id="success" class="overlay">
+<div class="modal">
+<div class="success">Welcome to BIKERS</div>
+<button class="btn" onclick="closeSuccess()">Continue</button>
+</div>
+</div>
+
+<script>
+let logged = localStorage.getItem("bikersLogged")==="true"
+let userName = localStorage.getItem("bikersUser") || ""
+
+function openLogin(){
+ document.getElementById("login").style.display="flex"
+}
+
+function login(){
+ let name=document.getElementById("userName").value
+ let email=document.getElementById("email").value
+ if(name==""||!email.includes("@")||!email.includes(".")){
+  alert("Enter name and valid email")
+  return
+ }
+ logged=true
+ userName=name
+ localStorage.setItem("bikersLogged","true")
+ localStorage.setItem("bikersUser",name)
+ document.getElementById("login").style.display="none"
+ document.getElementById("success").style.display="flex"
+ updateHeader()
+}
+
+function closeSuccess(){
+ document.getElementById("success").style.display="none"
+}
+
+function goBikes(){
+ if(!logged){openLogin();return}
+ window.location="bikes.html"
+}
+
+function logout(){
+ localStorage.clear()
+ location.reload()
+}
+
+function toggleMenu(){
+ let menu=document.getElementById("menu")
+ menu.style.display = menu.style.display=="block"?"none":"block"
+}
+
+function updateHeader(){
+ if(logged){
+  document.getElementById("userArea").innerHTML=
+  "<div class='userMenu' onclick='toggleMenu()'>Welcome, "+userName+
+  "<div id='menu' class='userDropdown'><div onclick='logout()'>Logout</div></div></div>"
+ }
+}
+
+updateHeader()
+function focusAccessories(){
+ document.getElementById("accessories").scrollIntoView({behavior:"smooth"});
+ document.getElementById("accessories").style.boxShadow="0 0 120px rgba(255,196,0,0.6)";
+ setTimeout(()=>{document.getElementById("accessories").style.boxShadow="none"},1200);
+}
+
+</script>
+
+</body>
+</html>

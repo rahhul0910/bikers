@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bike Details</title>
+<style>
+body{margin:0;font-family:Arial;background:#000;color:white}
+.hero{
+height:60vh;
+background:
+linear-gradient(90deg,#000 20%,rgba(0,0,0,0.6) 50%,transparent),
+url("images/classic650.jpg") center/cover no-repeat;
+display:flex;
+align-items:flex-end;
+padding:60px
+}
+.hero img{max-height:80%;filter:drop-shadow(0 40px 80px rgba(0,0,0,0.8))}
+h1{font-size:52px;margin:0}
+.content{padding:60px;max-width:1000px}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin:30px 0}
+.spec{background:#111;padding:20px;border-radius:14px}
+.features li{margin-bottom:10px;font-size:18px}
+.btn{background:#ffc400;color:black;padding:14px 28px;border:none;border-radius:12px;font-weight:700;cursor:pointer}
+
+.overlay{
+position:fixed;inset:0;background:rgba(0,0,0,0.9);
+display:none;align-items:center;justify-content:center;z-index:20;
+}
+.modal{
+background:#111;padding:30px;border-radius:18px;width:360px;text-align:center;
+}
+.modal input{
+width:100%;padding:14px;margin:10px 0;
+background:#000;border:1px solid #333;color:white;border-radius:10px;
+}
+.success{font-size:22px;color:#ffc400}
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+line-height:1;
+font-size:28px;
+font-weight:800;
+}
+
+.brand img{
+height:34px;
+display:block;
+object-fit:contain;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+<img id="bikeImg">
+</div>
+
+<div class="content">
+<h1 id="bikeName"></h1>
+
+<div class="specs" id="specs"></div>
+
+<h2>Special Features</h2>
+<ul class="features" id="features"></ul>
+
+<button class="btn" onclick="openForm()">Book Enquiry</button>
+</div>
+
+<!-- Enquiry Form -->
+<div id="formBox" class="overlay">
+<div class="modal">
+<h2>Book Enquiry</h2>
+<input id="custName" placeholder="Your Name">
+<input id="custPhone" placeholder="Phone Number">
+<button class="btn" onclick="submitEnquiry()">Submit</button>
+</div>
+</div>
+
+<!-- Success -->
+<div id="successBox" class="overlay">
+<div class="modal">
+<div class="success">Enquiry Sent Successfully</div>
+<p>Our team will contact you soon.</p>
+<button class="btn" onclick="closeSuccess()">Done</button>
+</div>
+</div>
+
+<script>
+const bikes={
+"Classic 350":{img:"classic350.jpg",specs:["349cc engine","20.2 bhp","27 Nm","5 speed gearbox","13L tank","195 kg"],features:["Timeless design","Smooth ride","Comfortable seat","High stability"]},
+"Meteor 350":{img:"meteor350.jpg",specs:["349cc","20.2 bhp","Trip navigation","LED lights","Cruiser frame","Relaxed ergonomics"],features:["Comfort cruiser","Low seat","Modern console","Highway friendly"]},
+"Interceptor 650":{img:"interceptor650.jpg",specs:["648cc twin","47 bhp","52 Nm","6 speed","14L tank","202 kg"],features:["Strong acceleration","Roadster styling","Touring ability","Sporty handling"]},
+"GT 650":{img:"gt650.jpg",specs:["648cc","47 bhp","Clip ons","Cafe racer","14L tank","Twin exhaust"],features:["Aggressive posture","Track inspired","Powerful brakes","Sharp handling"]},
+"Super Meteor 650":{img:"supermeteor650.jpg",specs:["648cc","Cruiser frame","Windshield","LED lights","Comfort seat","Long wheelbase"],features:["Luxury cruiser","Highway stability","Premium finish","Smooth ride"]},
+"Himalayan":{img:"himalayan.jpg",specs:["411cc","21 bhp","32 Nm","Long travel suspension","21 inch wheel","15L tank"],features:["Adventure ready","Rough road handling","High clearance","Touring focused"]},
+"Bullet 350":{img:"bullet350.jpg",specs:["349cc","Classic gearbox","Steel frame","13L tank","Heavy build","Iconic sound"],features:["Legendary feel","Comfortable city ride","Strong presence","Reliable engine"]},
+"Scram 411":{img:"scram411.jpg",specs:["411cc","Scrambler","19 inch wheel","LED indicators","15L tank","High torque"],features:["Urban scrambler","Smooth torque","Modern style","Comfortable"]},
+"Shotgun 650":{img:"shotgun650.jpg",specs:["648cc","Bobber style","Wide tyres","LED","Low seat","Muscular stance"],features:["Bold look","Strong engine","Urban cruiser","Premium build"]},
+"Classic 650":{img:"classicbhaii.jpg",specs:["648cc twin","47 bhp","52 Nm","Dual exhaust","14L tank","Premium frame"],features:["Flagship classic","Smooth twin","Premium finish","Touring comfort"]}
+}
+
+let name=localStorage.getItem("bikeName")
+let data=bikes[name]
+
+document.getElementById("bikeName").innerText=name
+document.getElementById("bikeImg").src="images/"+data.img
+
+let s=""
+data.specs.forEach(x=>{s+=`<div class='spec'>${x}</div>`})
+document.getElementById("specs").innerHTML=s
+
+let f=""
+data.features.forEach(x=>{f+=`<li>${x}</li>`})
+document.getElementById("features").innerHTML=f
+
+function openForm(){document.getElementById("formBox").style.display="flex"}
+
+function submitEnquiry(){
+ let name=document.getElementById("custName").value
+ let phone=document.getElementById("custPhone").value
+ if(name==""||phone==""){alert("Fill all fields");return}
+ document.getElementById("formBox").style.display="none"
+ document.getElementById("successBox").style.display="flex"
+}
+
+function closeSuccess(){
+ document.getElementById("successBox").style.display="none"
+}
+</script>
+
+</body>
+</html>
